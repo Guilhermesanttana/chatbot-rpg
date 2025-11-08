@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  chatbot-rpg:
+    build: .
+    container_name: chatbot-rpg
+    ports:
+      - "8000:8000"
+    volumes:
+      # Monta a pasta de dados para persistir PDFs
+      - ./data:/app/data
+      # Monta o vector store para persistência
+      - ./chroma_db:/app/chroma_db
+      # Opcional: monta o .env customizado
+      - ./.env:/app/.env
+    environment:
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    networks:
+      - chatbot-network
+
+networks:
+  chatbot-network:
+    driver: bridge
